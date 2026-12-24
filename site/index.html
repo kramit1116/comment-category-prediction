@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Which tray does it go in? A comment sorter</title>
+    <meta name="description" content="Type a comment and watch a small model weigh every word. Then see where it gets people wrong." />
+    <meta name="theme-color" content="#f2ede2" />
+    <meta property="og:title" content="Which tray does it go in?" />
+    <meta property="og:description" content="Type a comment and watch a small model weigh every word. Then see where it gets people wrong." />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Which tray does&nbsp;it go&nbsp;in?</h1>
+      <p>Write a comment, as you would under a news story. A small model sorts it while you type, and colours the words that decided.</p>
+    </header>
+    <main>
+      <section class="desk" aria-label="Comment sorter">
+        <label for="text">Your comment</label>
+        <div class="paper">
+          <div class="ink" aria-hidden="true"></div>
+          <textarea id="text" rows="3" maxlength="600" spellcheck="false" autocomplete="off"></textarea>
+        </div>
+        <p class="try">Or try <span id="examples"></span></p>
+        <ol class="trays" id="trays"></ol>
+        <p class="say" id="say" role="status"></p>
+      </section>
+
+      <section>
+        <h2>One word can move the whole letter</h2>
+        <p>The training comments that mention a group were often attacks on it. So the model learned that the <em>name</em> of the group is the problem. Swap one word and see.</p>
+        <div id="swaps"></div>
+        <p>None of these sentences is unkind. A real site that hid them would be silencing the very people it wants to protect, which is why this model should never decide anything on its own.</p>
+      </section>
+
+      <section>
+        <h2>Words are only part of it</h2>
+        <p>The project was a Kaggle competition at IIT Madras: 198,000 comments, four categories, and one of them, threats, is under 3% of the pile. Scores are macro-F1, which counts every category equally; 1 is perfect.</p>
+        <dl class="scores" id="scores"></dl>
+        <p>The best model also saw the numbers stored with each comment, such as votes and an unnamed count that is six times higher for comments about a group. Those carry a lot of the answer, and this page doesn't have them.</p>
+        <table>
+          <caption>Words only, on 39,600 comments the model had not seen</caption>
+          <thead><tr><th scope="col">Tray</th><th scope="col">Share of all comments</th><th scope="col">F1</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+    </main>
+    <footer>
+      <p>By <a href="https://kramit1116.me">Amit Kumar Verma</a>. <a href="https://github.com/kramit1116/comment-category-prediction">Code, notebook and results</a>. What you type stays in your browser.</p>
+    </footer>
+  </body>
+</html>
